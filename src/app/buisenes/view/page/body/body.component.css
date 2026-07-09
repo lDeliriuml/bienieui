@@ -1,0 +1,14 @@
+.table-bienie-name-config {
+  min-height: 120px;
+  border: 1px solid;
+  border-radius: 3px;
+}
+
+.view-bienie-result-config {
+  min-height: 220px !important;
+  max-width: 675px !important;
+}
+
+.calculate-history-config {
+  min-height: 260px !important;
+}

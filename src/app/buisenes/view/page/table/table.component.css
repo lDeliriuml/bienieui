@@ -1,0 +1,16 @@
+thead {
+  --bs-table-bg-type: rgba(182, 205, 238, 1);
+}
+
+.active {
+  --bs-table-bg-type: #cffca1 !important;
+}
+
+.header-span-config {
+  /*width: calc(100% - 56px);*/
+  vertical-align: text-bottom;
+}
+
+.bi-config {
+  vertical-align: top !important;
+}

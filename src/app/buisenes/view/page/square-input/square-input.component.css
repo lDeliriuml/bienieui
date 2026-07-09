@@ -1,0 +1,9 @@
+.square-form-config {
+  max-width: 350px;
+}
+
+.square-title-config {
+  border: 1px solid;
+  border-radius: 3px;
+  padding: 0 2px;
+}

@@ -1,0 +1,135 @@
+<form class="d-flex flex-column square-form-config" [formGroup]="fgSquare">
+  <span class="text-center">{{'TEXT.TITLE-' + squareTitle.toUpperCase() | translate}}</span>
+  <!--  первая строка ввода данных-->
+  <div class="d-flex gap-3 mb-2">
+    <div class="col align-self-end">
+      <label for="b315">{{'INPUT.B315' | translate}}</label>
+      <div class="input-group input-group-sm">
+        <input class="form-control border-dark"
+               id="b315"
+               formControlName="b315"
+               autocomplete="off"
+               type="number"
+               step="0.01">
+        <button class="btn btn-light border-dark"
+                (click)="fgSquare.get('b315').setValue(0)">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+    <div class="col align-self-end">
+      <label for="b0">{{'INPUT.B0' | translate}}</label>
+      <div class="input-group input-group-sm">
+        <input class="form-control border-dark"
+               id="b0"
+               formControlName="b0"
+               autocomplete="off"
+               type="number"
+               step="0.01">
+        <button class="btn btn-light border-dark"
+                (click)="fgSquare.get('b0').setValue(0)">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+    <div class="col align-self-end">
+      <label for="b45">{{'INPUT.B45' | translate}}</label>
+      <div class="input-group input-group-sm">
+        <input class="form-control border-dark"
+               id="b45"
+               formControlName="b45"
+               autocomplete="off"
+               type="number"
+               step="0.01">
+        <button class="btn btn-light border-dark"
+                (click)="fgSquare.get('b45').setValue(0)">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!--  вторая строка ввода данных-->
+  <div class="d-flex gap-3 mb-2">
+    <div class="col align-self-end">
+      <label for="b270">{{'INPUT.B270' | translate}}</label>
+      <div class="input-group input-group-sm">
+        <input class="form-control border-dark"
+               id="b270"
+               formControlName="b270"
+               autocomplete="off"
+               type="number"
+               step="0.01">
+        <button class="btn btn-light border-dark"
+                (click)="fgSquare.get('b270').setValue(0)">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+    <div class="col text-center align-self-center">
+<!--      <span>{{'TEXT.' + squareTitle.toUpperCase() | translate}}</span>-->
+    </div>
+    <div class="col align-self-end">
+      <label for="b90">{{'INPUT.B90' | translate}}</label>
+      <div class="input-group input-group-sm">
+        <input class="form-control border-dark"
+               id="b90"
+               formControlName="b90"
+               autocomplete="off"
+               type="number"
+               step="0.01">
+        <button class="btn btn-light border-dark"
+                (click)="fgSquare.get('b90').setValue(0)">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!--  третья строка ввода данных-->
+  <div class="d-flex gap-3 mb-2">
+    <div class="col align-self-end">
+      <label for="b225">{{'INPUT.B225' | translate}}</label>
+      <div class="input-group input-group-sm">
+        <input class="form-control border-dark"
+               id="b225"
+               formControlName="b225"
+               autocomplete="off"
+               type="number"
+               step="0.01">
+        <button class="btn btn-light border-dark"
+                (click)="fgSquare.get('b225').setValue(0)">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+    <div class="col align-self-end">
+      <label for="b180">{{'INPUT.B180' | translate}}</label>
+      <div class="input-group input-group-sm">
+        <input class="form-control border-dark"
+               id="b180"
+               formControlName="b180"
+               autocomplete="off"
+               type="number"
+               step="0.01">
+        <button class="btn btn-light border-dark"
+                (click)="fgSquare.get('b180').setValue(0)">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+    <div class="col align-self-end">
+      <label for="b135">{{'INPUT.B135' | translate}}</label>
+      <div class="input-group input-group-sm">
+        <input class="form-control border-dark"
+               id="b135"
+               formControlName="b135"
+               autocomplete="off"
+               type="number"
+               step="0.01">
+        <button class="btn btn-light border-dark"
+                (click)="fgSquare.get('b135').setValue(0)">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</form>

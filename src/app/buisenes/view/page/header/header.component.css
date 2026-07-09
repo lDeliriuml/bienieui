@@ -1,0 +1,9 @@
+.hover-header-config:hover {
+  color: #28f3c2;
+}
+
+.news-attention-config {
+  position: absolute;
+  top: 10% !important;
+  left: 80% !important;
+}

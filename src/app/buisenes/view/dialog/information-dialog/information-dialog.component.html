@@ -1,0 +1,16 @@
+<div class="modal-header modal-header-config justify-content-center">
+  <h1 class="m-0 text-center">{{dialogTitle}}</h1>
+</div>
+<div class="modal-body modal-body-config">
+  <h2 style="white-space: pre-wrap">{{dialogMessage}}</h2>
+</div>
+<div class="modal-footer modal-footer-config justify-content-end"
+     [class.justify-content-between]="buttonConfirm">
+  <button *ngIf="buttonConfirm"
+          class="btn btn-danger"
+          (click)="onClickConfirm()">{{'BUTTON.CONFIRM' | translate}}</button>
+  <button class="btn btn-warning"
+          type="button"
+          ngbAutofocus
+          (click)="onClickCancel()">{{'BUTTON.CLOSE' | translate}}</button>
+</div>

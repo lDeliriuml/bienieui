@@ -1,0 +1,79 @@
+<h1 class="mb-2 text-center">{{'TEXT.CALCULATION-HISTORY' | translate}}</h1>
+<!--Ввод фильтра для таблицы-->
+<form [formGroup]="fgBienieNameSearch">
+  <div class="d-flex gap-3 mb-2">
+    <div class="col align-self-end">
+      <label for="engineNumber">{{'INPUT.BIENIE-NAME-ENGINE-NUMBER' | translate}}</label>
+      <div class="input-group input-group-sm">
+        <input class="form-control border-dark"
+               id="engineNumber"
+               formControlName="engineNumber"
+               autocomplete="off"
+               type="text">
+        <button class="btn btn-light border-dark"
+                (click)="fgBienieNameSearch.get('engineNumber').setValue(null)">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+    <div class="col align-self-end">
+      <label for="izdelieName">{{'INPUT.BIENIE-NAME-NAME' | translate}}</label>
+      <div class="input-group input-group-sm">
+        <input class="form-control border-dark"
+               id="izdelieName"
+               formControlName="izdelieName"
+               autocomplete="off"
+               type="text">
+        <button class="btn btn-light border-dark"
+                (click)="fgBienieNameSearch.get('izdelieName').setValue(null)">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+    <div class="col align-self-end">
+      <label for="izdelieShifr">{{'INPUT.BIENIE-NAME-SHIFR' | translate}}</label>
+      <div class="input-group input-group-sm">
+        <input class="form-control border-dark"
+               id="izdelieShifr"
+               formControlName="izdelieShifr"
+               autocomplete="off"
+               type="text">
+        <button class="btn btn-light border-dark"
+                (click)="fgBienieNameSearch.get('izdelieShifr').setValue(null)">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</form>
+<!--Основные функциональные кнопки-->
+<div class="d-flex gap-3 mb-2">
+  <button class="col align-self-end btn btn-sm btn-warning"
+          [class.btn-light]="!selectedBienieName"
+          [disabled]="!selectedBienieName"
+          type="button"
+          (click)="onClickReCalculate()">
+    <i class="bi bi-arrow-clockwise"></i>&nbsp;{{'BUTTON.RECALCULATE' | translate}}</button>
+  <button class="col align-self-end btn btn-sm btn-info"
+          [class.btn-light]="!selectedBienieName"
+          [disabled]="!selectedBienieName"
+          type="button"
+          (click)="onClickExportExcel()">
+    <i class="bi bi-download"></i>&nbsp;{{'BUTTON.EXPORT-EXCEL' | translate}}</button>
+  <button class="col align-self-end btn btn-sm btn-danger"
+          [class.btn-light]="!selectedBienieName"
+          [disabled]="!selectedBienieName"
+          type="button"
+          (click)="onClickDelete()">
+    <i class="bi bi-trash"></i>&nbsp;{{'BUTTON.DELETE' | translate}}</button>
+</div>
+<!--Таблица истории расчетов-->
+<app-table class="d-flex flex-column flex-grow-1 flex-shrink-1 overflow-auto table-bienie-name-config"
+           [fieldNameList]="fieldNameBienieNameList"
+           [objectSearch]="bienieNameSearch"
+           [objectList]="bienieNameList"
+           [totalFoundedObjects]="bienieNameListTotalFounded"
+           [selectedObject]="selectedBienieName"
+           (selectedObjectOutput)="onSelectBienieName($event)"
+           (objectSearchOutput)="onSearchBienieNameList($event)"></app-table>
+

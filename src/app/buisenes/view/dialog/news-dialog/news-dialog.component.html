@@ -1,0 +1,28 @@
+<div class="modal-header d-flex justify-content-center modal-header-config">
+  <h1 class="m-0 text-center">{{'TEXT.INFO-NEWS' | translate}}</h1>
+</div>
+<div class="modal-body d-flex flex-column modal-body-config">
+  <h4 class="text-title-current-version-config text-center">{{'TEXT.CURRENT-VERSION' | translate}}
+    <span class="text-new-version-config fw-bold">{{currentAppVersion}}</span>
+  </h4>
+  <h5 class="text-end">{{'TEXT.OLD-VERSION' | translate}}
+    <span [class.text-new-version-config]="oldAppVersion == currentAppVersion"
+          [class.text-old-version-config]="oldAppVersion != currentAppVersion">{{oldAppVersion}}</span>
+  </h5>
+  <div class="disable-highlight-text overflow-auto border-top">
+    <div *ngFor="let text of allNews">
+      <p *ngIf="findVersionNumber(text)" class="m-0 p-0 fs-6 text-decoration-underline fw-semibold">
+    <span *ngFor="let subtext of getTextList(text)"
+          [class.text-old-version-config]="checkSubtext(subtext) && !subtext.includes(this.currentAppVersion)"
+          [class.text-new-version-config]="checkSubtext(subtext) && subtext.includes(this.currentAppVersion)">{{subtext}}&nbsp;</span>
+      </p>
+      <p *ngIf="!findVersionNumber(text)" class="m-0 p-0 fs-6">{{text}}</p>
+      <p *ngIf="!text" class="m-0 p-0 fs-6">&nbsp;</p>
+    </div>
+  </div>
+</div>
+<div class="modal-footer modal-footer-config justify-content-end">
+  <button class="btn btn-warning mx-0"
+          type="button"
+          (click)="onClickCancel()">{{'BUTTON.CLOSE' | translate}}</button>
+</div>

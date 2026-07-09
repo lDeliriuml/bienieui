@@ -1,0 +1,54 @@
+@import '~@angular/material/prebuilt-themes/deeppurple-amber.css';
+@import "~bootstrap/dist/css/bootstrap.min.css";
+@import "~bootstrap-icons/font/bootstrap-icons.css";
+@import "~material-design-icons-iconfont/dist/material-design-icons.css";
+
+html, body { height: 100%; }
+body {margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif !important; overflow: hidden; letter-spacing: normal!important;}
+ngb-pagination>ul {
+  margin: 0 !important;
+}
+.page-link:focus {
+  box-shadow: none!important;
+}
+.ng-invalid[required], .ng-invalid.required {
+  border-left: 5px solid #a94442!important;
+}
+.ng-valid[required], .ng-valid.required {
+  border-left: 5px solid #42A948!important;
+}
+.disable-highlight-text {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+.ddm-action-config {
+  z-index: 1111;
+}
+.cursor-pointer{
+  cursor: pointer;
+}
+i.dropdown-toggle:after {
+  display: none;
+}
+.modal-header-config {
+  background-color: #024d6c;
+  color: #e7e7e7;
+  border: none;
+}
+.modal-body-config {
+  padding: 8px 16px!important;
+  background-color: rgb(234, 237, 238);
+  border: none;
+}
+.modal-footer-config {
+  padding-top: 4px!important;
+  background-color: rgb(234, 237, 238);
+  border: none;
+}
+.tab-content > .active{
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}

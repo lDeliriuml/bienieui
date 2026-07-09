@@ -1,0 +1,25 @@
+{
+  "TEXT": {
+    "CURRENT-ROLE": "Current role",
+    "DEVELOPED": "Разработчик",
+    "INFORMATION": "Информационное окно",
+    "INFORMATION-IS-EMPTY": "Информационное окно пустое",
+    "NAME-PROGRAMM": "Расчет биений",
+    "OWNERSHIP": "Собственность НЕКОЙ КОМПАНИИ. Все права защищены.",
+    "PHONE": "99-999-999-99",
+    "YEAR": "year."
+  },
+  "BUTTON": {
+    "ABOUT": "About",
+    "CHANGE-USER": "Change user",
+    "CLOSE": "Close",
+    "EXIT": "Exit",
+    "NEWS": "News",
+    "QUESTIONS": "Information",
+    "SETTINGS": "Settings"
+  },
+  "NAV-BAR": {
+    "LANGUAGE": "Language"
+  }
+}
+

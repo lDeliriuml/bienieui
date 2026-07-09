@@ -1,0 +1,21 @@
+<!--История расчетов-->
+<div class="d-flex flex-column overflow-auto">
+  <app-calculate-history class="d-flex flex-column overflow-auto calculate-history-config"></app-calculate-history>
+  <app-view-bienie-result *ngIf="currentSelectedBienieName"
+                          class="d-flex flex-column overflow-auto view-bienie-result-config"
+                          [bienieName]="currentSelectedBienieName"></app-view-bienie-result>
+</div>
+<!--Вертикальная разделительная черта-->
+<div class="border-start"></div>
+<!--Раздел Новый расчет-->
+<div class="d-flex flex-column flex-grow-1 overflow-auto">
+  <app-calculate class="d-flex flex-column"></app-calculate>
+  <div *ngIf="calcBienieResult"
+       class="d-flex justify-content-evenly align-items-center">
+    <app-radar-chart-result [colors]="radarColor"></app-radar-chart-result>
+    <app-view-bienie-result class="d-flex flex-column overflow-auto view-bienie-result-config flex-grow-1"
+                            [bienieName]="calcBienieName"></app-view-bienie-result>
+  </div>
+</div>
+
+

@@ -1,0 +1,11 @@
+.text-title-current-version-config {
+  font-family: 'Verdana', sans-serif;
+  font-size: 20px;
+}
+
+.text-old-version-config {
+  color: tomato;
+}
+.text-new-version-config {
+  color: #09a100;
+}

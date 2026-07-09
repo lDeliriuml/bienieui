@@ -1,0 +1,52 @@
+<div class="overflow-auto border border-light">
+  <table *ngIf="objectList && objectList.length > 0"
+         class="table-responsive table table-sm table-hover table-bordered overflow-auto">
+    <thead class="sticky-top">
+    <tr class="border-top-0">
+      <th *ngFor="let columnHeaderName of fieldNameList" class="text-nowrap">
+          <span class="text-truncate header-span-config"
+                type="button"
+                (click)="onClickSortChanged(columnHeaderName)">
+            {{'TABLE.' + columnHeaderName.toUpperCase() | translate}}
+          </span>
+        <span [class.invisible]="columnHeaderName.indexOf(objectSearch.sortColumn) === -1">&nbsp;
+            <i *ngIf="objectSearch.sortDirection === 'asc'" class="bi bi-sort-down-alt bi-config"></i>
+            <i *ngIf="objectSearch.sortDirection === 'desc'" class="bi bi-sort-down bi-config"></i>
+          </span>
+      </th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let element of objectList" class="cursor-pointer"
+        [class.active]="element === selectedObject"
+        (click)="onClickSelectElement(element)">
+      <td *ngFor="let columnHeaderName of fieldNameList" class="text-truncate">
+        <div [ngSwitch]="columnHeaderName">
+          <ng-template ngSwitchCase="izdeliename">
+            {{element.bienieIzdelie.name}}
+          </ng-template>
+          <ng-template ngSwitchCase="izdelieshifr">
+            {{element.bienieIzdelie.shifr}}
+          </ng-template>
+          <ng-template ngSwitchCase="{{checkColumnHeaderNameForDate(columnHeaderName)}}">
+<!--            {{element[columnHeaderName] | date: 'dd.MM.yyyy'}}-->
+            {{element[columnHeaderName] | StatementDate}}
+          </ng-template>
+          <ng-template ngSwitchDefault>
+            {{element[columnHeaderName]}}
+          </ng-template>
+        </div>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+  <p *ngIf="!objectList || objectList.length == 0"
+     class="d-flex justify-content-center border">
+    {{'TABLE.EMPTY' | translate}}
+  </p>
+</div>
+<app-table-paginator *ngIf="objectList && objectList.length > 0"
+                     class="d-flex justify-content-end"
+                     [objectSearch]="objectSearch"
+                     [totalFoundedObjects]="totalFoundedObjects"
+                     (objectSearchOutput)="onPageChanged($event)"></app-table-paginator>

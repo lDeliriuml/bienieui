@@ -1,0 +1,71 @@
+<div class="d-flex col"></div>
+<div class="d-flex col justify-content-center align-items-center disable-highlight-text">
+  <h1 class="my-2 fs-2">{{'TEXT.NAME-PROGRAMM' | translate}}</h1>
+  <h4>&nbsp;{{defaultAppVersion}}</h4>
+</div>
+<div class="d-flex col justify-content-end align-items-center">
+  <div class="d-inline-block " ngbDropdown>
+    <span class="disable-highlight-text fs-6 text-capitalize hover-header-config" type="button" ngbDropdownToggle>
+      <i class="bi bi-person-square"></i>
+      {{currentUser.firstName.toLowerCase()}}&nbsp;{{currentUser.lastName.toLowerCase()}}
+    </span>
+    <div class="p-2 ddm-action-config" ngbDropdownMenu>
+      <div class="mb-2 p-0 text-center">
+        <label for="roleSelect">{{'TEXT.CURRENT-ROLE' | translate}}&nbsp;:</label>
+        <select class="form-select form-select-sm cursor-pointer align-items-center"
+                id="roleSelect"
+                (change)="onClickSelectRole($event)">
+          <option *ngFor="let role of currentAppRoleList"
+                  [selected]="role === currentRole"
+                  value="{{role.name}}">{{getRoleViewName(role)}}</option>
+        </select>
+      </div>
+      <button class="btn p-0"
+              type="button"
+              ngbDropdownItem
+              (click)="onClickChangeUser()">
+        <i class="bi bi-box-arrow-right"></i>&nbsp;{{'BUTTON.CHANGE-USER' | translate}}</button>
+    </div>
+  </div>
+  <div class="d-inline-block px-3" ngbDropdown>
+    <i class="bi bi-gear fs-4 hover-header-config" type="button" ngbDropdownToggle>
+      <img *ngIf="showNewsAttention"
+           class="news-attention-config translate-middle p-2"
+           src="assets/img/attention-fill.gif" alt="no logo"
+           height="{{attentionLogoSize}}" width="{{attentionLogoSize}}">
+    </i>
+    <div class="p-2 ddm-action-config" ngbDropdownMenu>
+      <button class="btn mb-2 p-0"
+              type="button"
+              ngbDropdownItem
+              (click)="onClickNews()">
+        <i class="bi bi-newspaper"></i>&nbsp;{{'BUTTON.NEWS' | translate}}
+        <img *ngIf="showNewsAttention"
+             class="news-attention-config translate-middle p-2"
+             src="assets/img/attention-fill.gif" alt="no logo"
+             height="{{attentionLogoSize}}" width="{{attentionLogoSize}}">
+      </button>
+      <button class="btn mb-2 p-0"
+              type="button"
+              ngbDropdownItem
+              (click)="onClickSettings()">
+        <i class="bi bi-gear"></i>&nbsp;{{'BUTTON.SETTINGS' | translate}}</button>
+      <button class="btn mb-2 p-0"
+              type="button"
+              ngbDropdownItem
+              (click)="onClickInstruction()">
+        <i class="bi bi-journal-text"></i>&nbsp;{{'BUTTON.INSTRUCTION' | translate}}</button>
+      <button class="btn mb-2 p-0"
+              type="button"
+              ngbDropdownItem
+              (click)="onClickAbout()">
+        <i class="bi bi-info-square"></i>&nbsp;{{'BUTTON.ABOUT' | translate}}</button>
+      <button class="btn p-0"
+              type="button"
+              ngbDropdownItem
+              (click)="onClickLogout()">
+        <i class="bi bi-door-open"></i>&nbsp;{{'BUTTON.EXIT' | translate}}</button>
+    </div>
+  </div>
+</div>
+

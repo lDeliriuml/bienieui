@@ -1,0 +1,52 @@
+<h1 *ngIf="bienieName.id" class="text-center mb-1">{{'RESULT.RESULT-TITLE' | translate}}{{bienieName.id}}</h1>
+<h1 *ngIf="!bienieName.id" class="text-center mb-1">{{'RESULT.RESULT-TITLE' | translate}}{{'RESULT.NEW' | translate}}</h1>
+<div class="d-flex flex-column result-bienie-name-config">
+  <div class="d-flex justify-content-between">
+    <span class="col fst-italic fw-bold">{{'RESULT.MASS' | translate}}{{bienieName.bienieIzdelie.mass}}&nbsp;{{'RESULT.KG' | translate}}</span>
+    <span class="col fst-italic fw-bold">{{'RESULT.RADIUS' | translate}}{{bienieName.bienieIzdelie.radius}}&nbsp;{{'RESULT.MM' | translate}}</span>
+  </div>
+  <div class="d-flex justify-content-between border-top">
+    <span class="col-6 fw-medium"></span>
+    <span class="col fw-medium">{{'RESULT.MODUL' | translate}}</span>
+    <span class="col fw-medium">{{'RESULT.ANGLE' | translate}}</span>
+  </div>
+  <div class="d-flex justify-content-between">
+    <span class="col-6 fw-medium">{{'RESULT.VECTOR-SHLITC' | translate}}</span>
+    <span class="col">{{bienieName.bienieInterimResultList[0].vector | round}}</span>
+    <span class="col">{{bienieName.bienieInterimResultList[0].angle | round}}</span>
+  </div>
+  <div class="d-flex justify-content-between">
+    <span class="col-6 fw-medium">{{'RESULT.VECTOR-POVERH' | translate}}</span>
+    <span class="col">{{bienieName.bienieInterimResultList[1].vector | round}}</span>
+    <span class="col">{{bienieName.bienieInterimResultList[1].angle | round}}</span>
+  </div>
+  <div class="d-flex justify-content-between">
+    <span class="col-6 fw-medium">{{'RESULT.RESULT' | translate}}</span>
+    <span class="col">{{bienieName.bienieResultList[0].sumVector | round}}</span>
+    <span class="col">{{bienieName.bienieResultList[0].angleSumVector | round}}</span>
+  </div>
+  <div class="d-flex justify-content-between border-top">
+    <span class="col fw-medium"></span>
+    <span class="col fw-medium">{{'RESULT.ANGLE-WEIGHT' | translate}}</span>
+    <span class="col fw-medium">{{'RESULT.MASS-WEIGHT' | translate}}</span>
+    <span class="col fw-medium">{{'RESULT.DISBALANCE' | translate}}</span>
+  </div>
+  <div class="d-flex justify-content-between">
+    <span class="col fw-medium">{{'RESULT.WEIGHT-1' | translate}}</span>
+    <span class="col"></span>
+    <span class="col">{{bienieName.bienieResultList[0].massWeight1 * 1000 | round}}</span>
+    <span class="col">{{bienieName.bienieResultList[0].disbalance1 * 1000| round}}</span>
+  </div>
+  <div class="d-flex justify-content-between">
+    <span class="col fw-medium">{{'RESULT.WEIGHT-2' | translate}}</span>
+    <span class="col"></span>
+    <span class="col">{{bienieName.bienieResultList[0].massWeight2 * 1000 | round}}</span>
+    <span class="col">{{bienieName.bienieResultList[0].disbalance2 * 1000| round}}</span>
+  </div>
+  <div class="d-flex justify-content-between">
+    <span class="col fw-medium">{{'RESULT.WEIGHT-SUM' | translate}}</span>
+    <span class="col">{{bienieName.bienieResultList[0].angleWeight | round}}</span>
+    <span class="col">{{bienieName.bienieResultList[0].massWeight * 1000 | round}}</span>
+    <span class="col">{{bienieName.bienieResultList[0].disbalance * 1000| round}}</span>
+  </div>
+</div>

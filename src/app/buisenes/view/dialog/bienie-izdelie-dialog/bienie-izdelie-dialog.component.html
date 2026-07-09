@@ -1,0 +1,221 @@
+<div class="modal-header modal-header-config justify-content-center">
+  <h1 *ngIf="dialogMode === DialogMode.CREATE" class="m-0 text-center">{{dialogTitle}}</h1>
+  <h1 *ngIf="dialogMode !== DialogMode.CREATE" class="m-0 text-center">{{dialogTitle}}: {{bienieIzdelie.id}}</h1>
+</div>
+<div class="modal-body modal-body-config">
+  <form [formGroup]="fgBienieIzdelie">
+    <div class="d-flex gap-3 mb-2">
+      <div class="col align-self-end">
+        <label for="name">{{'INPUT.BIENIE-IZDELIE-NAME' | translate}}{{isRequired('name')}}</label>
+        <div class="form-group input-group">
+          <input class="form-control border-dark"
+                 id="name"
+                 formControlName="name"
+                 autocomplete="off"
+                 type="text"
+                 [required]="isRequired('name', true)">
+          <button class="btn btn-light border-dark"
+                  [class.btn-outline-secondary]="isDisabled()"
+                  [disabled]="isDisabled()"
+                  (click)="fgBienieIzdelie.get('name').setValue(null)">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex gap-3 mb-2">
+      <div class="col align-self-end">
+        <label for="shifr">{{'INPUT.BIENIE-IZDELIE-SHIFR' | translate}}{{isRequired('shifr')}}</label>
+        <div class="form-group input-group">
+          <input class="form-control border-dark"
+                 id="shifr"
+                 formControlName="shifr"
+                 autocomplete="off"
+                 type="text"
+                 [required]="isRequired('shifr', true)">
+          <button class="btn btn-light border-dark"
+                  [class.btn-outline-secondary]="isDisabled()"
+                  [disabled]="isDisabled()"
+                  (click)="fgBienieIzdelie.get('shifr').setValue(null)">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+      </div>
+      <div class="col align-self-end">
+        <label for="mass">{{'INPUT.BIENIE-IZDELIE-MASS' | translate}}{{isRequired('mass')}}</label>
+        <div class="form-group input-group">
+          <input class="form-control border-dark"
+                 id="mass"
+                 formControlName="mass"
+                 autocomplete="off"
+                 type="number"
+                 step="0.5"
+                 [required]="isRequired('mass', true)">
+          <button class="btn btn-light border-dark"
+                  [class.btn-outline-secondary]="isDisabled()"
+                  [disabled]="isDisabled()"
+                  (click)="fgBienieIzdelie.get('mass').setValue(null)">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+      </div>
+      <div class="col align-self-end">
+        <label for="koef">{{'INPUT.BIENIE-IZDELIE-KOEF' | translate}}{{isRequired('koef')}}</label>
+        <div class="form-group input-group">
+          <input class="form-control border-dark"
+                 id="koef"
+                 formControlName="koef"
+                 autocomplete="off"
+                 type="number"
+                 step="0.005"
+                 [required]="isRequired('koef', true)">
+          <button class="btn btn-light border-dark"
+                  [class.btn-outline-secondary]="isDisabled()"
+                  [disabled]="isDisabled()"
+                  (click)="fgBienieIzdelie.get('koef').setValue(null)">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex gap-3 mb-2">
+      <div class="col align-self-end">
+        <label for="l">{{'INPUT.BIENIE-IZDELIE-L' | translate}}{{isRequired('l')}}</label>
+        <div class="form-group input-group">
+          <input class="form-control border-dark"
+                 id="l"
+                 formControlName="l"
+                 autocomplete="off"
+                 type="number"
+                 step="0.1"
+                 [required]="isRequired('l', true)">
+          <button class="btn btn-light border-dark"
+                  [class.btn-outline-secondary]="isDisabled()"
+                  [disabled]="isDisabled()"
+                  (click)="fgBienieIzdelie.get('l').setValue(null)">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+      </div>
+      <div class="col align-self-end">
+        <label for="la">{{'INPUT.BIENIE-IZDELIE-LA' | translate}}{{isRequired('la')}}</label>
+        <div class="form-group input-group">
+          <input class="form-control border-dark"
+                 id="la"
+                 formControlName="la"
+                 autocomplete="off"
+                 type="number"
+                 step="0.1"
+                 [required]="isRequired('la', true)">
+          <button class="btn btn-light border-dark"
+                  [class.btn-outline-secondary]="isDisabled()"
+                  [disabled]="isDisabled()"
+                  (click)="fgBienieIzdelie.get('la').setValue(null)">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+      </div>
+      <div class="col align-self-end">
+        <label for="lb">{{'INPUT.BIENIE-IZDELIE-LB' | translate}}{{isRequired('lb')}}</label>
+        <div class="form-group input-group">
+          <input class="form-control border-dark"
+                 id="lb"
+                 formControlName="lb"
+                 autocomplete="off"
+                 type="number"
+                 step="0.1"
+                 [required]="isRequired('lb', true)">
+          <button class="btn btn-light border-dark"
+                  [class.btn-outline-secondary]="isDisabled()"
+                  [disabled]="isDisabled()"
+                  (click)="fgBienieIzdelie.get('lb').setValue(null)">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex gap-3 mb-2">
+      <div class="col align-self-end">
+        <label for="radius">{{'INPUT.BIENIE-IZDELIE-RADIUS' | translate}}{{isRequired('radius')}}</label>
+        <div class="form-group input-group">
+          <input class="form-control border-dark"
+                 id="radius"
+                 formControlName="radius"
+                 autocomplete="off"
+                 type="number"
+                 step="0.5"
+                 [required]="isRequired('radius', true)">
+          <button class="btn btn-light border-dark"
+                  [class.btn-outline-secondary]="isDisabled()"
+                  [disabled]="isDisabled()"
+                  (click)="fgBienieIzdelie.get('radius').setValue(null)">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+      </div>
+      <div class="col align-self-end">
+        <label for="r1">{{'INPUT.BIENIE-IZDELIE-R1' | translate}}{{isRequired('r1')}}</label>
+        <div class="form-group input-group">
+          <input class="form-control border-dark"
+                 id="r1"
+                 formControlName="r1"
+                 autocomplete="off"
+                 type="number"
+                 step="0.5"
+                 [required]="isRequired('r1', true)">
+          <button class="btn btn-light border-dark"
+                  [class.btn-outline-secondary]="isDisabled()"
+                  [disabled]="isDisabled()"
+                  (click)="fgBienieIzdelie.get('r1').setValue(null)">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+      </div>
+      <div class="col align-self-end">
+        <label for="r2">{{'INPUT.BIENIE-IZDELIE-R2' | translate}}{{isRequired('r2')}}</label>
+        <div class="form-group input-group">
+          <input class="form-control border-dark"
+                 id="r2"
+                 formControlName="r2"
+                 autocomplete="off"
+                 type="number"
+                 step="0.5"
+                 [required]="isRequired('r2', true)">
+          <button class="btn btn-light border-dark"
+                  [class.btn-outline-secondary]="isDisabled()"
+                  [disabled]="isDisabled()"
+                  (click)="fgBienieIzdelie.get('r2').setValue(null)">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <p *ngIf="!checkDialogMode([DialogMode.VIEW, DialogMode.DELETE])"
+       class="text-end m-0">{{'TEXT.REQUIRED-INPUT-FIELDS' | translate}}</p>
+  </form>
+</div>
+<div class="modal-footer modal-footer-config justify-content-end"
+     [class.justify-content-between]="!isShowButton([DialogMode.VIEW])">
+  <button *ngIf="isShowButton([DialogMode.CREATE])"
+          class="btn"
+          [class.btn-light]="fgBienieIzdelie.invalid"
+          [class.btn-success]="!fgBienieIzdelie.invalid"
+          type="button"
+          [disabled]="fgBienieIzdelie.invalid"
+          (click)="onClickCreate()">{{'BUTTON.ADD' | translate}}</button>
+  <button *ngIf="isShowButton([DialogMode.EDIT])"
+          class="btn"
+          [class.btn-light]="fgBienieIzdelie.invalid"
+          [class.btn-success]="!fgBienieIzdelie.invalid"
+          type="button"
+          [disabled]="fgBienieIzdelie.invalid"
+          (click)="onClickEdit()">{{'BUTTON.SAVE' | translate}}</button>
+  <button *ngIf="isShowButton([DialogMode.DELETE])"
+          class="btn btn-danger"
+          type="button"
+          (click)="onClickDelete()">{{'BUTTON.DELETE' | translate}}</button>
+  <button class="btn btn-warning"
+          type="button"
+          ngbAutofocus
+          (click)="onClickCancel()">{{'BUTTON.CLOSE' | translate}}</button>
+</div>

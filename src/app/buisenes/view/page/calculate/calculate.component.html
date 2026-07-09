@@ -1,0 +1,130 @@
+<h1 class="mb-2 text-center">{{'TEXT.CALCULATION' | translate}}</h1>
+<!--Ввод изделия номера двигателя ротора и вала-->
+<form [formGroup]="fgBienieName">
+  <div class="d-flex gap-3 mb-2">
+    <div class="col align-self-end">
+      <label for="shifr">{{'INPUT.BIENIE-NAME-NAME' | translate}}{{isRequired('shifr')}}</label>
+      <div class="input-group input-group-sm">
+        <select class="form-select form-select-sm cursor-pointer align-items-center border-dark test"
+                id="shifr"
+                formControlName="shifr"
+                [class.ng-invalid]="isRequired('shifr', true)"
+                [class.ng-valid]="isRequired('shifr', true) && fgBienieName.get('shifr').value"
+                [required]="isRequired('shifr', true)">
+          <option *ngFor="let bienieIzdelie of currentBienieIzdelieList"
+                  value="{{bienieIzdelie.shifr}}">{{getBienieIzdelieViewName(bienieIzdelie)}}</option>
+        </select>
+        <button class="btn btn-light border-dark"
+                (click)="fgBienieName.get('shifr').setValue(null)">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+    <div class="col align-self-end">
+      <label for="engineNumber">{{'INPUT.BIENIE-NAME-ENGINE-NUMBER' | translate}}{{isRequired('engineNumber')}}{{isRequired('engineNumber')}}</label>
+      <div class="input-group input-group-sm">
+        <input class="form-control border-dark"
+               id="engineNumber"
+               formControlName="engineNumber"
+               autocomplete="off"
+               type="text"
+               [required]="isRequired('engineNumber', true)">
+        <button class="btn btn-light border-dark"
+                (click)="fgBienieName.get('engineNumber').setValue(null)">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+    <div class="col align-self-end">
+      <label
+        for="rotorNumber">{{'INPUT.BIENIE-NAME-ROTOR-NUMBER' | translate}}{{isRequired('rotorNumber')}}{{isRequired('rotorNumber')}}</label>
+      <div class="input-group input-group-sm">
+        <input class="form-control border-dark"
+               id="rotorNumber"
+               formControlName="rotorNumber"
+               autocomplete="off"
+               type="text"
+               [required]="isRequired('rotorNumber', true)">
+        <button class="btn btn-light border-dark"
+                (click)="fgBienieName.get('rotorNumber').setValue(null)">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+    <div class="col align-self-end">
+      <label
+        for="valNumber">{{'INPUT.BIENIE-NAME-VAL-NUMBER' | translate}}{{isRequired('valNumber')}}{{isRequired('valNumber')}}</label>
+      <div class="input-group input-group-sm">
+        <input class="form-control border-dark"
+               id="valNumber"
+               formControlName="valNumber"
+               autocomplete="off"
+               type="text"
+               [required]="isRequired('valNumber', true)">
+        <button class="btn btn-light border-dark"
+                (click)="fgBienieName.get('valNumber').setValue(null)">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</form>
+<!--Основный функциональные кнопки-->
+<div class="d-flex gap-3">
+  <button class="col align-self-end btn btn-sm btn-success"
+          [class.btn-light]="fgBienieName.get('shifr').invalid"
+          [class.ng-invalid]="!saveAndExportIsAllowed"
+          [class.ng-valid]="saveAndExportIsAllowed"
+          [disabled]="fgBienieName.get('shifr').invalid"
+          required
+          type="button"
+          (click)="onClickCalculate()">
+    <i class="bi bi-calculator"></i>&nbsp;{{'BUTTON.CALCULATE' | translate}}&nbsp;**
+  </button>
+  <button class="col align-self-end btn btn-sm btn-info"
+          [class.btn-light]="!changeSaveAndExport()"
+          [disabled]="!changeSaveAndExport()"
+          type="button"
+          (click)="onClickSave()">
+    <i class="bi bi-floppy"></i>&nbsp;{{'BUTTON.SAVE-IN-DB' | translate}}</button>
+  <button class="col align-self-end btn btn-sm btn-info"
+          [class.btn-light]="!changeSaveAndExport()"
+          [disabled]="!changeSaveAndExport()"
+          type="button"
+          (click)="onClickExportExcel()">
+    <i class="bi bi-download"></i>&nbsp;{{'BUTTON.EXPORT-EXCEL' | translate}}</button>
+  <button class="col align-self-end btn btn-sm btn-warning"
+          type="button"
+          (click)="onClickClear()">
+    <i class="bi bi-x-square"></i>&nbsp;{{'BUTTON.CLEAR' | translate}}</button>
+</div>
+<!--Подсказки по звездочкам (что важно для чего)-->
+<div class="d-flex justify-content-evenly">
+  <h5 class="text-danger m-0">{{'TEXT.REQUIRED-INPUT-FIELDS-FOR-CALC' | translate}}</h5>
+  <h5 class="text-danger m-0">{{'TEXT.REQUIRED-INPUT-FIELDS-FOR-SAVE-EXPORT' | translate}}</h5>
+</div>
+<!--Квадратики для ввода замеров-->
+<div class="d-flex flex-column">
+  <h3 class="text-center m-0">{{'TEXT.MEASUREMENTS-RESULT' | translate}}</h3>
+  <div class="d-flex justify-content-between">
+    <app-square-input class="d-flex col"
+                      [squareTitle]="squareTitleA1"
+                      [bienieData]="recalcBienieName.bienieDataList[0]"
+                      (bienieDataOutput)="onChangeBienieData($event)"></app-square-input>
+    <app-radar-chart *ngIf="calcBienieResult"
+                     [bienieSquare]="calcBienieResult.calcBienieSquareList[0]"
+                     [title]=squareTitleA1
+                     [minMaxStepSize]="ticksMin[0]"
+                     [color]="colorA1"></app-radar-chart>
+    <div class="border border-start me-1"></div>
+    <app-square-input class="d-flex col"
+                      [squareTitle]="squareTitleC"
+                      [bienieData]="recalcBienieName.bienieDataList[1]"
+                      (bienieDataOutput)="onChangeBienieData($event)"></app-square-input>
+    <app-radar-chart *ngIf="calcBienieResult"
+                     [bienieSquare]="calcBienieResult.calcBienieSquareList[1]"
+                     [title]=squareTitleC
+                     [minMaxStepSize]="ticksMin[1]"
+                     [color]="colorC"></app-radar-chart>
+  </div>
+</div>
